@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ganesh Kumar S — Cloud Engineer portfolio focused on AWS, Linux, virtualization and IT infrastructure.">
+<title>Ganesh Kumar S | Cloud Engineer</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2e;--panel2:#10233b;--line:#1d3856;--text:#e8f1fb;--muted:#a9bbcf;--blue:#54a9ff;--cyan:#69e1e8;--glow:0 0 30px #258cff25}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:15px max(6%,calc((100% - 1180px)/2));background:#07111fd9;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.brand{font-weight:800;letter-spacing:.4px;font-size:1.05rem}.brand span{color:var(--cyan)}
+nav{display:flex;gap:25px;font-size:.9rem;color:var(--muted)}nav a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:35px;max-width:1180px;margin:auto;padding:130px 28px 80px;position:relative}
+.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.06;letter-spacing:-2px;margin:17px 0}
+.gradient{background:linear-gradient(100deg,#f2f8ff 10%,#67c5ff 55%,#72f0e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:clamp(1.15rem,2.3vw,1.6rem);color:#b8d8f5;font-weight:600}
+.hero p{color:var(--muted);max-width:620px;margin:22px 0 28px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:9px;font-weight:700;border:1px solid var(--blue);transition:.25s}
+.btn.primary{background:linear-gradient(120deg,#1677d2,#28a9c4);border:0;color:white;box-shadow:0 8px 28px #1688d955}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #1688d944}
+.hero-art{height:450px;position:relative;display:grid;place-items:center;isolation:isolate}
+.orbit{position:absolute;border:1px solid #4ca9ff35;border-radius:50%;width:360px;height:360px;animation:spin 28s linear infinite}
+.orbit.two{width:275px;height:275px;border-style:dashed;animation-direction:reverse;animation-duration:20s}
+.orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}
+.orbit:before{top:48px;left:54px}.orbit:after{bottom:32px;right:48px;background:var(--blue)}
+.cloud-core{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1d5685,#0b2039 68%);border:1px solid #5abaff65;box-shadow:0 0 65px #1688d955,inset 0 0 35px #54a9ff25;animation:float 5s ease-in-out infinite}
+.cloud-core svg{width:105px;filter:drop-shadow(0 0 12px #66dfff)}
+.node{position:absolute;padding:10px 13px;background:#0d1c30eF;border:1px solid #285077;border-radius:11px;color:#cce7ff;font-size:.78rem;box-shadow:var(--glow);animation:float 4s ease-in-out infinite}
+.node b{display:block;color:var(--cyan);font-size:.7rem;letter-spacing:1px}.n1{top:50px;left:5px}.n2{right:0;top:105px;animation-delay:-1s}.n3{bottom:60px;left:0;animation-delay:-2s}.n4{bottom:38px;right:5px;animation-delay:-.5s}
+.pulse{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 #69e1e880;animation:pulse 2s infinite}
+section{max-width:1180px;margin:auto;padding:82px 28px}
+.section-head{margin-bottom:30px}.section-head .eyebrow{margin-bottom:8px}.section-head h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.8px}.section-head p{color:var(--muted);max-width:720px;margin-top:8px}
+.about-box,.card{background:linear-gradient(145deg,#0e2035,#0a1728);border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:var(--glow)}
+.about-box p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-7px);border-color:#4ca9ff88;box-shadow:0 15px 40px #1688d922}
+.card h3{font-size:1.08rem;margin:12px 0 7px}.card p{color:var(--muted);font-size:.94rem}
+.iconbox{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#12385a;color:var(--cyan);font-size:1.35rem;border:1px solid #2d6894}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.tag{font-size:.75rem;color:#b8dcff;background:#122b45;border:1px solid #244c70;padding:4px 9px;border-radius:30px}
+.timeline{display:grid;gap:16px}.job{display:grid;grid-template-columns:190px 1fr;gap:20px}.date{color:var(--cyan);font-size:.86rem;font-weight:700;padding-top:4px}.job .card{padding:21px}
+.project-visual{height:130px;border-radius:12px;margin-bottom:17px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2846,#102c42);border:1px solid #244b6c}
+.project-visual:before,.project-visual:after{content:"";position:absolute;border:1px solid #5abaff70;border-radius:50%;width:110px;height:110px;left:calc(50% - 55px);top:10px;animation:spin 18s linear infinite}
+.project-visual:after{width:65px;height:65px;left:calc(50% - 32px);top:32px;border-style:dashed;animation-direction:reverse}
+.server{position:absolute;left:calc(50% - 12px);top:45px;width:24px;height:35px;border-radius:5px;background:linear-gradient(#59c9ed,#1676b5);box-shadow:0 0 20px #45b8ff88}
+.server:before,.server:after{content:"";position:absolute;left:5px;width:14px;height:3px;background:#d6f9ff;border-radius:3px}.server:before{top:9px}.server:after{top:19px}
+.bars{position:absolute;bottom:18px;left:20%;right:20%;height:32px;display:flex;align-items:end;gap:8px}.bars i{display:block;flex:1;background:linear-gradient(#66e3e6,#2388d8);border-radius:4px 4px 0 0;animation:bars 1.6s ease-in-out infinite alternate}.bars i:nth-child(1){height:35%}.bars i:nth-child(2){height:75%;animation-delay:.2s}.bars i:nth-child(3){height:50%;animation-delay:.4s}.bars i:nth-child(4){height:95%;animation-delay:.1s}.bars i:nth-child(5){height:62%;animation-delay:.3s}
+.flowline{position:absolute;left:12%;right:12%;top:63px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:flow 2.5s linear infinite}
+
+/* Distinct project-specific animated illustrations */
+
+/* Cloud architecture hero: service nodes, data flow and infrastructure grid */
+.hero-art:after{content:"";position:absolute;inset:8% 4%;z-index:-1;opacity:.25;
+ background-image:linear-gradient(#4ca9ff22 1px,transparent 1px),linear-gradient(90deg,#4ca9ff22 1px,transparent 1px);
+ background-size:24px 24px;mask-image:radial-gradient(ellipse,black,transparent 72%)}
+.hero-art .orbit{border-color:#4ca9ff45}
+.hero-art .node{font-family:Consolas,monospace;font-size:.7rem;letter-spacing:.1px;border-color:#3476a6;background:linear-gradient(135deg,#102a43f5,#071827f5)}
+.hero-art .node b{font-family:Arial,sans-serif;font-size:.64rem;letter-spacing:1.3px}
+.hero-art .node:after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#7ce9ef;box-shadow:0 0 12px #7ce9ef;animation:nodepulse 1.7s infinite}
+.hero-art .cloud-core{position:relative}
+.hero-art .cloud-core:before,.hero-art .cloud-core:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#7ce9ef;box-shadow:0 0 12px #7ce9ef;animation:packetorbit 3.5s linear infinite}
+.hero-art .cloud-core:after{animation-delay:-1.75s}
+@keyframes packetorbit{from{transform:rotate(0deg) translateX(88px)}to{transform:rotate(360deg) translateX(88px)}}
+
+.project-visual{isolation:isolate}
+.pv-cloud{background:radial-gradient(circle at 50% 45%,#164b75,#0a1c30 72%)}
+.pv-cloud .cloudshape{position:absolute;left:calc(50% - 35px);top:37px;width:70px;height:42px;border:2px solid #7be7f0;border-radius:24px;background:#123b5c;box-shadow:0 0 22px #4bd9f477;z-index:2;animation:cloudbob 3s ease-in-out infinite}
+.pv-cloud .cloudshape:before,.pv-cloud .cloudshape:after{content:"";position:absolute;border:2px solid #7be7f0;background:#123b5c;border-bottom:0}
+.pv-cloud .cloudshape:before{width:27px;height:24px;border-radius:22px 22px 0 0;left:10px;top:-15px}
+.pv-cloud .cloudshape:after{width:20px;height:18px;border-radius:18px 18px 0 0;left:31px;top:-10px}
+.pv-cloud .cn{position:absolute;width:9px;height:9px;border-radius:50%;background:#70e8ee;box-shadow:0 0 12px #70e8ee;animation:nodepulse 1.8s infinite}
+.pv-cloud .cn.a{left:18%;top:35%}.pv-cloud .cn.b{right:18%;top:30%;animation-delay:.5s}.pv-cloud .cn.c{left:28%;bottom:17%;animation-delay:1s}.pv-cloud .cn.d{right:27%;bottom:16%;animation-delay:.8s}
+.pv-cloud .linkline{position:absolute;height:1px;background:#58c9e9;transform-origin:left;opacity:.8}
+.pv-cloud .l1{left:24%;top:42%;width:28%;transform:rotate(8deg)}.pv-cloud .l2{left:55%;top:43%;width:26%;transform:rotate(-15deg)}.pv-cloud .l3{left:31%;top:78%;width:42%;transform:rotate(-22deg)}
+.pv-linux{background:linear-gradient(145deg,#06151a,#0a2024);padding:0;color:#c8e6d2;font:10px/1.55 Consolas,"Courier New",monospace;overflow:hidden;border:1px solid #1d4a40}
+.pv-linux .term-top{height:27px;display:flex;align-items:center;gap:9px;padding:0 10px;background:#10282b;border-bottom:1px solid #245047}
+.pv-linux .term-lights{display:flex;gap:4px}.pv-linux .term-lights i{width:6px;height:6px;border-radius:50%;background:#ef6a61}.pv-linux .term-lights i:nth-child(2){background:#e8bd4e}.pv-linux .term-lights i:nth-child(3){background:#55c77b}
+.pv-linux .term-title{color:#91aaa6;font-size:9px;flex:1;text-align:center}.pv-linux .term-live{font-size:8px;color:#70e6a0}
+.pv-linux .term-screen{padding:9px 11px;text-align:left}
+.pv-linux .term-prompt{color:#70e6a0;white-space:nowrap;margin-top:2px}
+.pv-linux .typed-command{display:inline-block;overflow:hidden;vertical-align:bottom;white-space:nowrap;width:0;border-right:1px solid #70e6a0;animation:linux-type 13s steps(22,end) infinite}
+.pv-linux .term-prompt:nth-of-type(3) .typed-command{animation-delay:2.1s}
+.pv-linux .term-prompt:nth-of-type(6) .typed-command{animation-delay:4.2s}
+.pv-linux .term-prompt:nth-of-type(8) .typed-command{animation-delay:6.3s}
+.pv-linux .term-prompt:nth-of-type(10) .typed-command{animation-delay:8.4s}
+.pv-linux .term-prompt:nth-of-type(12) .typed-command{animation-delay:10.5s}
+.pv-linux .term-output{color:#b4c8c1;white-space:nowrap;opacity:0;animation:linux-output 13s infinite}
+.pv-linux .term-output:nth-of-type(2){animation-delay:1.2s}.pv-linux .term-output:nth-of-type(4){animation-delay:3.2s}.pv-linux .term-output:nth-of-type(5){animation-delay:3.5s}.pv-linux .term-output:nth-of-type(7){animation-delay:5.6s}.pv-linux .term-output:nth-of-type(9){animation-delay:7.7s}.pv-linux .term-output:nth-of-type(11){animation-delay:9.8s}.pv-linux .term-output:nth-of-type(13){animation-delay:11.9s}
+.pv-linux .status-ok{color:#75e6a0}.pv-linux .cursor{display:inline-block;width:6px;height:11px;background:#70e6a0;vertical-align:middle;animation:blink .7s steps(2) infinite}
+@keyframes linux-type{0%,3%{width:0}13%,76%{width:var(--cmd-width,8ch)}90%,100%{width:0}}
+@keyframes linux-output{0%,8%{opacity:0}12%,78%{opacity:1}90%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pv-linux .typed-command,.pv-linux .term-output,.pv-linux .cursor{animation:none!important;opacity:1!important;width:auto!important}}
+.pv-backup{background:radial-gradient(circle,#183b59,#09192b)}
+.pv-backup .disk{position:absolute;width:78px;height:78px;border:5px solid #63c9ee;border-radius:50%;left:calc(50% - 39px);top:24px;box-shadow:0 0 22px #36a9e866;animation:spin 5s linear infinite}
+.pv-backup .disk:before{content:"";position:absolute;inset:18px;border:3px solid #b5efff;border-radius:50%}
+.pv-backup .disk:after{content:"";position:absolute;width:12px;height:12px;background:#b5efff;border-radius:50%;left:28px;top:28px}
+.pv-backup .packet{position:absolute;width:8px;height:8px;border-radius:2px;background:#8df4dc;left:15%;top:75%;animation:packetmove 2.2s linear infinite}
+.pv-backup .packet.p2{animation-delay:.7s}.pv-backup .packet.p3{animation-delay:1.4s}
+.pv-pet{background:linear-gradient(145deg,#2c2549,#12213c)}
+.pv-pet .paw{position:absolute;left:calc(50% - 31px);top:30px;font-size:58px;filter:drop-shadow(0 0 12px #c7a7ff77);animation:pawbounce 1.8s ease-in-out infinite}
+.pv-pet .pet-bubble{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#e6d8ff;font-size:11px;letter-spacing:1px}
+.pv-speaker{background:linear-gradient(135deg,#10233e,#171b42)}
+.pv-speaker .wave{position:absolute;left:13%;right:13%;top:50%;height:60px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:5px}
+.pv-speaker .wave i{width:5px;border-radius:5px;background:linear-gradient(#83efff,#628aff);height:15%;animation:soundwave .8s ease-in-out infinite alternate}
+.pv-speaker .wave i:nth-child(3n){animation-delay:.2s}.pv-speaker .wave i:nth-child(2n){animation-delay:.4s}.pv-speaker .wave i:nth-child(4n){animation-delay:.6s}
+.pv-speaker .speaker-label{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#c5d5ff;font-size:11px}
+.pv-tourism{background:linear-gradient(135deg,#0e3441,#122746)}
+.pv-tourism .mapgrid{position:absolute;inset:12px;background-image:linear-gradient(#69d4d533 1px,transparent 1px),linear-gradient(90deg,#69d4d533 1px,transparent 1px);background-size:22px 22px;transform:perspective(120px) rotateX(12deg);opacity:.65}
+.pv-tourism .route{position:absolute;left:19%;top:65%;width:62%;height:2px;background:#7bf0d0;transform:rotate(-24deg);box-shadow:0 0 10px #7bf0d0}
+.pv-tourism .pin{position:absolute;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#ffb86b;transform:rotate(-45deg);box-shadow:0 0 14px #ffb86b;animation:pinpop 1.7s infinite}
+.pv-tourism .pin.p1{left:22%;top:55%}.pv-tourism .pin.p2{left:49%;top:38%;animation-delay:.5s}.pv-tourism .pin.p3{right:19%;top:26%;animation-delay:1s}
+.pv-irrigation{background:linear-gradient(180deg,#102a45 0%,#153e42 100%)}
+.pv-irrigation .plant{position:absolute;left:calc(50% - 3px);bottom:22px;width:6px;height:58px;border-radius:6px;background:#65d89b}
+.pv-irrigation .leaf{position:absolute;width:27px;height:14px;background:#55d28e;border-radius:100% 0 100% 0;bottom:58px;left:calc(50% - 26px);transform:rotate(-20deg);transform-origin:right;animation:leafsway 2s ease-in-out infinite}
+.pv-irrigation .leaf.right{left:50%;transform:scaleX(-1) rotate(-20deg);transform-origin:left;animation-delay:.5s}
+.pv-irrigation .soil{position:absolute;bottom:0;left:0;right:0;height:20px;background:#684b37}
+.pv-irrigation .drop{position:absolute;top:14px;left:25%;width:8px;height:12px;border-radius:70% 30% 60% 60%;background:#65dfff;transform:rotate(35deg);animation:raindrop 1.5s linear infinite}
+.pv-irrigation .drop.d2{left:72%;animation-delay:.7s}
+@keyframes cloudbob{50%{transform:translateY(-6px)}}@keyframes nodepulse{50%{transform:scale(1.7);box-shadow:0 0 18px #70e8ee}}
+@keyframes typein{0%{width:0}45%,75%{width:100%}100%{width:0}}@keyframes blink{50%{opacity:0}}
+@keyframes packetmove{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(170px,-65px);opacity:0}}
+@keyframes pawbounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+@keyframes soundwave{to{height:100%}}@keyframes pinpop{50%{transform:rotate(-45deg) scale(1.35)}}
+@keyframes leafsway{50%{transform:rotate(8deg)}}@keyframes raindrop{0%{transform:translateY(0) rotate(35deg);opacity:0}20%{opacity:1}100%{transform:translateY(95px) rotate(35deg);opacity:0}}
+
+.note{border-left:3px solid var(--cyan);padding:12px 16px;background:#0c1c2d;border-radius:0 9px 9px 0;color:var(--muted);font-size:.9rem;margin-top:20px}
+.contact{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+footer{text-align:center;padding:28px;color:#7f94aa;border-top:1px solid #ffffff12;font-size:.85rem}
+.reveal{opacity:0;transform:translateY(22px);animation:reveal .8s ease forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes pulse{70%{box-shadow:0 0 0 14px #69e1e800}100%{box-shadow:0 0 0 0 #69e1e800}}@keyframes bars{to{height:18%}}@keyframes flow{0%{transform:translateX(-25%);opacity:.2}50%{opacity:1}100%{transform:translateX(25%);opacity:.2}}@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:125px}.hero-art{height:360px;max-width:500px;width:100%;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){header{padding:13px 5%}.menu{display:block}nav{display:none;position:absolute;top:60px;left:0;right:0;background:#0b192b;padding:18px 6%;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{padding:115px 6% 45px}.hero-art{height:310px}.orbit{width:280px;height:280px}.orbit.two{width:215px;height:215px}.cloud-core{width:145px;height:145px}.cloud-core svg{width:80px}.node{font-size:.68rem;padding:7px 9px}.n1{top:25px}.n2{top:70px}.n3{bottom:35px}.n4{bottom:20px}section{padding:65px 6%}.grid{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:5px}.section-head h2{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">GANESH KUMAR S<span>.</span></a>
+  <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
+  <nav>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="reveal">
+    <div class="eyebrow">Cloud • Linux • Infrastructure</div>
+    <h1>Ganesh Kumar S<br><span class="gradient">Cloud Engineer</span></h1>
+    <h2>AWS · Linux · Virtualization · IT Infrastructure</h2>
+    <p>Building a strong foundation in cloud engineering through hands-on infrastructure experience, Linux administration, virtualization, networking and system monitoring. Focused on developing reliable, scalable cloud solutions.</p>
+    <div class="actions"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn" href="#contact">Get in Touch</a></div>
+  </div>
+  <div class="hero-art" aria-label="Animated cloud infrastructure illustration">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="cloud-core">
+      <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M29 70h62c13 0 21-9 21-20 0-10-8-18-18-19C90 14 77 5 61 8 45 10 35 22 34 37 19 35 7 45 7 57c0 8 8 13 22 13Z" stroke="#8deaff" stroke-width="5" stroke-linejoin="round"/><path d="M43 48h34M43 59h34" stroke="#54a9ff" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="node n1"><b>COMPUTE</b>EC2 · Lambda · ECS</div><div class="node n2"><b>NETWORK</b>VPC · Route 53</div><div class="node n3"><b>OBSERVABILITY</b>CloudWatch · CloudTrail</div><div class="node n4"><b>STORAGE</b>S3 · EBS · Glacierr</div>
+    <span class="pulse" style="top:25%;left:48%"></span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head"><div class="eyebrow">Introduction</div><h2>About Me</h2></div>
+  <div class="about-box"><p>IT professional with experience in Linux administration, virtualization, infrastructure support, networking and technical troubleshooting. Experienced in supporting system operations, monitoring services, coordinating issue resolution and working with infrastructure tools. Currently strengthening knowledge of AWS services, cloud architecture and automation, with a goal of contributing to modern cloud environments.</p></div>
+</section>
+
+<section id="skills">
+  <div class="section-head"><div class="eyebrow">Technical Toolkit</div><h2>Cloud Technologies & Infrastructure Skills</h2><p>AWS services and infrastructure concepts being studied, alongside technologies used in system administration and support.</p></div>
+  <div class="grid">
+    <article class="card"><div class="iconbox">☁</div><h3>AWS Compute</h3><p>Compute services for running applications, containers and serverless workloads.</p><div class="tags"><span class="tag">EC2</span><span class="tag">Lambda</span><span class="tag">ECS</span><span class="tag">EKS</span></div></article>
+    <article class="card"><div class="iconbox">▤</div><h3>AWS Storage</h3><p>Object, block and archival storage concepts for cloud workloads.</p><div class="tags"><span class="tag">S3</span><span class="tag">EBS</span><span class="tag">S3 Glacierr</span></div></article>
+    <article class="card"><div class="iconbox">▥</div><h3>AWS Databases</h3><p>Managed relational and NoSQL database services and use cases.</p><div class="tags"><span class="tag">RDS</span><span class="tag">DynamoDB</span><span class="tag">Aurora</span></div></article>
+    <article class="card"><div class="iconbox">⇄</div><h3>AWS Networking & Content Delivery</h3><p>Virtual networks, DNS, routing and content delivery fundamentals.</p><div class="tags"><span class="tag">VPC</span><span class="tag">CloudFront</span><span class="tag">Route 53</span></div></article>
+    <article class="card"><div class="iconbox">♢</div><h3>Security & Identity</h3><p>Identity, permissions, audit trails and multi-account governance concepts.</p><div class="tags"><span class="tag">IAM</span><span class="tag">CloudTrail</span><span class="tag">AWS Organizations</span><span class="tag">Roles & Policies</span></div></article>
+    <article class="card"><div class="iconbox">⌁</div><h3>Application Integration</h3><p>Messaging, event notifications and workflow orchestration services.</p><div class="tags"><span class="tag">SQS</span><span class="tag">SNS</span><span class="tag">Step Functions</span></div></article>
+    <article class="card"><div class="iconbox">◉</div><h3>Management & Governance</h3><p>Monitoring, infrastructure as code and centralized system operations.</p><div class="tags"><span class="tag">CloudWatch</span><span class="tag">CloudFormation</span><span class="tag">Systems Manager</span></div></article>
+    <article class="card"><div class="iconbox">⌘</div><h3>Linux Administration</h3><p>Basic Linux system administration and day-to-day troubleshooting.</p><div class="tags"><span class="tag">Ubuntu</span><span class="tag">CentOS</span><span class="tag">SSH</span><span class="tag">User Management</span><span class="tag">File Permissions</span><span class="tag">Software Installation</span><span class="tag">Service Management</span><span class="tag">System Troubleshooting</span></div></article>
+    <article class="card"><div class="iconbox">▦</div><h3>Virtual Machines & Virtualization</h3><p>Virtual machine provisioning, resource allocation, snapshots and virtual infrastructure support.</p><div class="tags"><span class="tag">Proxmox VE</span><span class="tag">VMware</span><span class="tag">vCPU</span><span class="tag">RAM</span><span class="tag">Snapshots</span><span class="tag">Virtual Disks</span></div></article>
+    <article class="card"><div class="iconbox">⌖</div><h3>Networking Fundamentals</h3><p>Addressing, name resolution, connectivity checks and network troubleshooting.</p><div class="tags"><span class="tag">TCP/IP</span><span class="tag">IPv4</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">Subnetting</span><span class="tag">Gateway</span><span class="tag">VPN</span><span class="tag">Firewall</span><span class="tag">ping</span><span class="tag">traceroute</span></div></article>
+    <article class="card"><div class="iconbox">{ }</div><h3>Scripting & Tools</h3><p>Basic Python scripting and administration of business productivity applications.</p><div class="tags"><span class="tag">Python Basics</span><span class="tag">Zoho Admin</span><span class="tag">Zoho Mail</span><span class="tag">Zoho WorkDrive</span><span class="tag">3CX Support</span><span class="tag">ESSL Biometric</span></div></article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><div class="eyebrow">Professional Background</div><h2>Experience</h2></div>
+  <div class="timeline">
+    <div class="job"><div class="date">Apr 2026 – Present</div><article class="card"><h3>Technical Support Engineer · Somesh Enterprises</h3><p>GCC Project</p><p>Provide technical support across three business applications; monitor application functionality, coordinate with backend teams, validate data and report accuracy, investigate system discrepancies and generate operational and analytical reports.</p></article></div>
+    <div class="job"><div class="date">Aug 2025 – Dec 2025</div><article class="card"><h3>System Administrator · Skylink Fibernet</h3><p>Supported Linux and Windows environments; assisted with Proxmox virtualization, virtual machine and cluster operations, Zoho administration, RAID, backups, monitoring, network troubleshooting and a basic Python status page.</p></article></div>
+    <div class="job"><div class="date">2021 – 2022</div><article class="card"><h3>Technical Support Engineer · BOSCH (InKnowTech Contract)</h3><p>Handled desktop, hardware and software support tickets; troubleshot Windows login, user access and VPN connectivity; assisted with software installations, system upgrades and SLA-based incident resolution.</p></article></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head"><div class="eyebrow">Selected Work & Learning</div><h2>Projects</h2><p>Academic projects and cloud learning concepts. Cloud architecture visuals below are illustrative learning concepts, not claims of production AWS deployments.</p></div>
+  <div class="grid">
+    <article class="card"><div class="project-visual pv-cloud"><div class="linkline l1"></div><div class="linkline l2"></div><div class="linkline l3"></div><div class="cloudshape"></div><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i></div><h3>Cloud Infrastructure Architecture · Learning Concept</h3><p>Exploring core cloud building blocks such as compute, networking, storage, identity and monitoring as part of AWS learning.</p><div class="tags"><span class="tag">AWS learning</span><span class="tag">Architecture</span></div></article>
+    <article class="card"><div class="project-visual pv-linux">
+      <div class="term-top"><span class="term-lights"><i></i><i></i><i></i></span><span class="term-title">Terminal — ganesh@linux-server</span><span class="term-live">● LIVE</span></div>
+      <div class="term-screen" aria-label="Animated Linux terminal">
+        <div class="term-prompt">ganesh@linux-server:~$ <span class="typed-command" style="--cmd-width:6ch">uptime</span></div>
+        <div class="term-output"> 22:14:08 up 18 days,  4:32,  2 users,  load average: 0.12, 0.08, 0.05</div>
+        <div class="term-prompt">ganesh@linux-server:~$ <span class="typed-command" style="--cmd-width:6ch">free -h</span></div>
+        <div class="term-output">               total        used        free</div>
+        <div class="term-output">Mem:           7.7Gi       3.2Gi       1.1Gi</div>
+        <div class="term-prompt">ganesh@linux-server:~$ <span class="typed-command" style="--cmd-width:15ch">systemctl status</span></div>
+        <div class="term-output status-ok">● System is running · Services active</div>
+        <div class="term-prompt">ganesh@linux-server:~$ <span class="typed-command" style="--cmd-width:5ch">df -h</span></div>
+        <div class="term-output">/dev/sda1   80G   32G   44G   43%  /</div>
+        <div class="term-prompt">ganesh@linux-server:~$ <span class="typed-command" style="--cmd-width:3ch">top</span><span class="cursor"></span></div>
+        <div class="term-output status-ok">CPU  8%  |  Memory 42%  |  Processes 126</div>
+      </div>
+    </div><h3>Linux System Monitoring · Learning Concept</h3><p>Exploring server health indicators, resource utilization, logs and alerting concepts for Linux infrastructure.</p><div class="tags"><span class="tag">Linux</span><span class="tag">Monitoring</span></div></article>
+    <article class="card"><div class="project-visual pv-backup"><div class="disk"></div><i class="packet"></i><i class="packet p2"></i><i class="packet p3"></i></div><h3>Automated Backup Workflow · Learning Concept</h3><p>Studying backup planning, storage concepts, recovery objectives and automation approaches for infrastructure.</p><div class="tags"><span class="tag">Backup</span><span class="tag">Automation concepts</span></div></article>
+    <article class="card"><div class="project-visual pv-pet"><div class="paw">🐾</div><div class="pet-bubble">PET SHOP APP</div></div><h3>Pet Shop Application</h3><p>Academic application project focused on pet shop services.</p><div class="tags"><span class="tag">Academic project</span></div></article>
+    <article class="card"><div class="project-visual pv-speaker"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="speaker-label">SPEAKER 01 · AUDIO ANALYSIS</div></div><h3>Speaker Diarization System</h3><p>Academic project exploring speaker identification and separation in audio recordings.</p><div class="tags"><span class="tag">AI & Data Science</span></div></article>
+    <article class="card"><div class="project-visual pv-tourism"><div class="mapgrid"></div><div class="route"></div><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i></div><h3>Tamil Nadu Tourism Web Application</h3><p>Academic web application designed to present tourism information and destinations.</p><div class="tags"><span class="tag">Web application</span></div></article>
+    <article class="card"><div class="project-visual pv-irrigation"><div class="plant"></div><div class="leaf"></div><div class="leaf right"></div><div class="soil"></div><i class="drop"></i><i class="drop d2"></i></div><h3>Automatic Garden Irrigation</h3><p>Academic IoT project focused on automated garden irrigation.</p><div class="tags"><span class="tag">IoT</span></div></article>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head"><div class="eyebrow">Academic Background</div><h2>Education</h2></div>
+  <div class="grid">
+    <article class="card"><h3>B.Tech · Artificial Intelligence & Data Science</h3><p>Sri Venkateswara College of Engineering · 2022–2025</p></article>
+    <article class="card"><h3>Diploma · Computer Science & Engineering</h3><p>Sankara Polytechnic College · 2017–2020</p></article>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head"><div class="eyebrow">Connect</div><h2>Let's Build What's Next</h2><p>Open to opportunities and professional conversations in cloud engineering, infrastructure and Linux environments.</p></div>
+  <div class="contact"><a class="btn primary" href="https://github.com/Ganeshaff" target="_blank" rel="noopener">GitHub Profile</a><a class="btn" href="https://www.linkedin.com/in/ganesh-kumar-s-92637627b/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="mailto:ganesh58247@gmail.com">ganesh58247@gmail.com</a></div>
+  <p style="color:var(--muted);margin-top:16px">Email: ganesh58247@gmail.com</p>
+</section>
+</main>
+<footer>© 2027 Ganesh Kumar S · Cloud Engineering Portfolio</footer>
+<script>
+const nav=document.querySelector('nav');
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.card,.about-box,.job').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
